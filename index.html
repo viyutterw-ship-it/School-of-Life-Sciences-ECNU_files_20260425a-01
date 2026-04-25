@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>师资队伍 · 全体教师 — 华东师范大学生命科学学院</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap');
+        :root {
+            --primary:      #0AADA8;
+            --primary-light:#5DDBD7;
+            --accent:       #06B6D4;
+            --deep:         #0C2340;
+            --bg-gray:      #F0FDFB;
+            --white:        #FFFFFF;
+            --text-dark:    #1a2e3b;
+            --text-mid:     #4a6572;
+            --glass-bg:     rgba(255,255,255,0.55);
+            --glass-border: rgba(255,255,255,0.70);
+            --ease: cubic-bezier(0.25, 1, 0.5, 1);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+            color: var(--text-dark);
+            background:
+                radial-gradient(ellipse at 15% 20%, rgba(10,173,168,0.10) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 70%, rgba(6,182,212,0.08) 0%, transparent 50%),
+                #f4fdfb;
+            background-attachment: fixed;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* ─── HEADER ─── */
+        .site-header {
+            background: linear-gradient(120deg, #008580 0%, #0AADA8 52%, #1DCFCB 100%);
+            color: #fff; position: relative; z-index: 100;
+            box-shadow: 0 4px 24px rgba(10,173,168,0.15);
+            overflow: hidden;
+        }
+        .header-brand-container {
+            max-width: 1320px; margin: 0 auto; padding: 26px 20px;
+            display: flex; align-items: center;
+            position: relative; z-index: 1;
+        }
+        .brand-logo { height: 110px; width: auto; margin-right: 16px; flex-shrink: 0; }
+        .brand-text h1 { font-size: 30px; font-weight: 700; letter-spacing: 2px; line-height: 1.2; text-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+        .brand-text p  { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; margin-top: 6px; }
+        
+
+        /* ─── MAIN NAV ─── */
+        .header-nav {
+            background: #0AADA8;
+            position: sticky; top: 0; z-index: 999;
+            box-shadow: 0 2px 12px rgba(10,173,168,0.20);
+        }
+        .nav-list {
+            max-width: 1320px; margin: 0 auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 4px; height: 56px;
+        }
+        .nav-item-wrap { position: relative; cursor: pointer; display: flex; align-items: center; z-index: 9999; }
+        .nav-link {
+            font-size: 16px; color: rgba(255,255,255,0.92); font-weight: 700;
+            display: inline-block; padding: 7px 18px; min-width: 82px;
+            text-align: center; letter-spacing: 0.06em;
+            border-radius: 10px; background: transparent;
+            border: 1px solid rgba(255,255,255,0.40);
+            transition: all 0.25s ease; white-space: nowrap;
+        }
+        .nav-link.active,
+        .nav-item-wrap:hover .nav-link {
+            color: #fff; border-color: rgba(255,255,255,0.85);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.12);
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%; left: -3px;
+            width: calc(100% + 6px); min-width: unset;
+            z-index: 9999;
+            background: rgba(255,255,255,0.80);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            color: var(--text-dark);
+            box-shadow: 0 16px 48px rgba(10,173,168,0.15), 0 2px 8px rgba(0,0,0,0.06);
+            border-top: 3px solid var(--primary);
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transform: translateY(-6px);
+            transition: all 0.25s ease;
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+            margin-top: 0; padding-top: 0;
+        }
+        /* 透明桥接，防止鼠标移向菜单时消失 */
+        .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -8px; left: 0; right: 0; height: 8px;
+        }
+        .nav-item-wrap:hover .dropdown-menu,
+        .nav-item-wrap:focus-within .dropdown-menu {
+            opacity: 1; visibility: visible; pointer-events: auto;
+            transform: translateY(0);
+        }
+        @keyframes itemSlideIn {
+            from { opacity: 0; transform: translateX(-6px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+        .dropdown-item {
+            display: block; padding: 14px 16px; font-size: 15px;
+            border-bottom: 1px solid rgba(10,173,168,0.10);
+            white-space: nowrap; text-align: center;
+            transition: background 0.22s ease, color 0.22s ease, padding-left 0.22s ease;
+            position: relative; overflow: hidden;
+        }
+        .dropdown-item:last-child { border-bottom: none; }
+        .dropdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; bottom: 0; width: 100%;
+            background: linear-gradient(90deg, rgba(10,173,168,0.12) 0%, rgba(34,211,238,0.18) 100%);
+            transition: left 0.28s ease;
+            z-index: 0;
+        }
+        .dropdown-item:hover::before { left: 0; }
+        .dropdown-item:hover {
+            color: var(--primary);
+            padding-left: 24px;
+        }
+        .dropdown-item, .dropdown-item span { position: relative; z-index: 1; }
+
+        /* ─── PAGE BANNER (photo bg) ─── */
+        .page-banner {
+            position: relative; overflow: hidden;
+            height: 220px; color: #fff;
+        }
+        /* photo layer */
+        .page-banner-photo {
+            position: absolute; inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1576086213369-97a306d36557?w=1920&q=85&fit=crop');
+            background-size: cover; background-position: center 40%;
+            transform: scale(1.04);
+            transition: transform 8s ease;
+        }
+        .page-banner:hover .page-banner-photo { transform: scale(1.00); }
+        /* teal colour overlay */
+        .page-banner-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(
+                100deg,
+                rgba(0, 90, 86, 0.78) 0%,
+                rgba(10, 173, 168, 0.62) 55%,
+                rgba(6, 182, 212, 0.45) 100%
+            );
+        }
+        /* text content layer */
+        .page-banner-inner {
+            position: relative; z-index: 2;
+            max-width: 1320px; margin: 0 auto; padding: 0 20px;
+            height: calc(100% - 36px); /* leave room for static bc at bottom */
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .banner-eyebrow {
+            font-size: 13px; letter-spacing: 3px;
+            color: rgba(255,255,255,0.82); margin-bottom: 12px;
+            display: flex; align-items: center; gap: 0;
+        }
+        .banner-eyebrow::before { display: none; }
+        .page-banner-title {
+            font-size: 44px; font-weight: 700; letter-spacing: 4px;
+            text-shadow: 0 4px 24px rgba(0,0,0,0.25);
+            line-height: 1; margin-bottom: 12px;
+        }
+        .page-banner-sub {
+            font-size: 14px; color: rgba(255,255,255,0.70);
+            letter-spacing: 2px;
+        }
+        /* static breadcrumb pinned to banner bottom — always visible */
+        .banner-static-bc {
+            position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+            height: 36px;
+            background: rgba(0, 60, 56, 0.50);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-top: 1px solid rgba(255,255,255,0.10);
+            display: flex; align-items: center;
+        }
+        .banner-static-bc-inner {
+            max-width: 1320px; margin: 0 auto; padding: 0 20px;
+            width: 100%;
+            display: flex; align-items: center; gap: 6px;
+            font-size: 13px; color: rgba(255,255,255,0.65);
+        }
+        .banner-static-bc-inner a { color: rgba(255,255,255,0.65); transition: color 0.2s; }
+        .banner-static-bc-inner a:hover { color: #fff; }
+        .banner-static-bc-inner .sep { opacity: 0.45; }
+        .banner-static-bc-inner .cur { color: #fff; font-weight: 600; }
+        /* breadcrumb at bottom of banner */
+        .banner-breadcrumb {
+            position: fixed;
+            top: 0; /* set dynamically by JS */
+            left: 0; right: 0;
+            background: rgba(0, 80, 76, 0.88);
+            backdrop-filter: blur(10px) saturate(160%);
+            -webkit-backdrop-filter: blur(10px) saturate(160%);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            z-index: 850;
+            opacity: 0;
+            transform: translateY(-100%);
+            transition: opacity 0.28s ease, transform 0.28s ease;
+            pointer-events: none;
+            display: flex; align-items: center;
+        }
+        .banner-breadcrumb.is-fixed {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .banner-bc-inner {
+            max-width: 1320px; margin: 0 auto; padding: 0 20px;
+            width: 100%; height: 38px;
+            display: flex; align-items: center; justify-content: flex-start; gap: 6px;
+            font-size: 13px; color: rgba(255,255,255,0.62);
+        }
+        .banner-bc-inner a { color: rgba(255,255,255,0.62); }
+        .banner-bc-inner a:hover { color: #fff; }
+        .banner-bc-inner .sep { opacity: 0.45; }
+        .banner-bc-inner .cur { color: #fff; font-weight: 600; }
+
+        /* ─── SUB-NAV TABS (horizontal, sticky) ─── */
+        .sub-nav-outer {
+            background: #fff;
+            border-bottom: 2px solid rgba(10,173,168,0.12);
+            box-shadow: 0 4px 20px rgba(10,173,168,0.08);
+            position: sticky; top: 56px; z-index: 899;  /* JS will update this */
+            overflow: hidden;
+        }
+        .sub-nav-inner {
+            max-width: 1320px; margin: 0 auto; padding: 0 20px;
+            display: flex; align-items: stretch; gap: 0;
+            overflow: hidden;
+        }
+        .sub-nav-inner::-webkit-scrollbar { display: none; }
+        .sub-nav-group {
+            display: flex; align-items: center;
+            border-right: 2px solid rgba(10,173,168,0.30);
+        }
+        .sub-nav-group:last-child { border-right: none; }
+        .sub-group-label {
+            font-size: 15px; font-weight: 700; color: var(--text-dark);
+            letter-spacing: 0.5px;
+            padding: 0 18px; white-space: nowrap;
+            border-right: 2px solid rgba(10,173,168,0.30);
+        }
+        .sub-nav-tab {
+            display: block; padding: 14px 18px;
+            font-size: 15px; font-weight: 500; color: #1a1a1a;
+            white-space: nowrap; position: relative;
+            transition: color 0.22s, letter-spacing 0.22s, transform 0.22s;
+        }
+        .sub-nav-tab::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+            background: var(--primary); transform: scaleX(0); transform-origin: center;
+            transition: transform 0.28s var(--ease);
+            border-radius: 2px 2px 0 0;
+        }
+        .sub-nav-tab:hover {
+            color: var(--primary);
+            letter-spacing: 0.04em;
+            transform: translateY(-1px);
+        }
+        .sub-nav-tab:hover::after { transform: scaleX(0.7); }
+        .sub-nav-tab.active {
+            color: var(--primary); font-weight: 700;
+        }
+        .sub-nav-tab.active::after { transform: scaleX(1); }
+
+        /* ─── CONTENT ZONE ─── */
+        .content-zone {
+            max-width: 900px; margin: 32px auto 60px; padding: 0 20px;
+        }
+
+        /* ── Zone heading ── */
+        .zone-heading {
+            display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+        }
+        .zone-title-bar {
+            width: 4px; height: 24px; border-radius: 2px; flex-shrink: 0;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
+        }
+        .zone-heading h2 {
+            font-size: 20px; font-weight: 700; color: var(--text-dark);
+        }
+        .zone-count {
+            margin-left: auto; font-size: 13px; color: var(--text-mid);
+        }
+
+        /* ── News list: compact cards ── */
+        .news-list-box { display: flex; flex-direction: column; gap: 6px; }
+
+        .news-item {
+            display: flex; align-items: center; gap: 20px;
+            padding: 14px 22px;
+            background: #fff;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 2px 10px rgba(10,173,168,0.07), 0 1px 3px rgba(0,0,0,0.04);
+            transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+            position: relative; overflow: hidden;
+        }
+        .news-item::before {
+            content: ''; position: absolute;
+            left: 0; top: 0; bottom: 0; width: 0;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
+            transition: width 0.22s var(--ease);
+            border-radius: 0 2px 2px 0;
+        }
+        .news-item:hover {
+            box-shadow: 0 5px 24px rgba(10,173,168,0.12), 0 2px 7px rgba(0,0,0,0.05);
+            transform: translateY(-1px);
+        }
+        .news-item:hover::before { width: 3px; }
+        .news-item:hover .ni-title { color: var(--primary); }
+
+        /* date block — light teal pill background */
+        .news-date-block {
+            flex-shrink: 0; width: 56px; text-align: center;
+            background: rgba(10,173,168,0.08);
+            border-radius: 8px;
+            padding: 7px 4px 6px;
+        }
+        .news-date-day {
+            font-size: 22px; font-weight: 700;
+            color: var(--primary); line-height: 1;
+        }
+        .news-date-ym {
+            font-size: 10px; color: var(--text-mid);
+            margin-top: 3px; letter-spacing: 0.3px;
+        }
+
+        /* body */
+        .ni-body { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; }
+        .ni-title {
+            font-size: 15px; font-weight: 500; color: var(--text-dark);
+            line-height: 1.45; flex: 1;
+            transition: color 0.22s;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .ni-meta {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px; flex-shrink: 0;
+        }
+        .ni-tag {
+            display: inline-block;
+            background: rgba(10,173,168,0.10); color: var(--primary);
+            padding: 1px 9px; border-radius: 20px;
+            font-size: 11px; font-weight: 500;
+        }
+        .ni-source { color: var(--text-mid); white-space: nowrap; }
+
+        /* arrow */
+        .ni-arrow {
+            flex-shrink: 0; font-size: 18px;
+            color: var(--primary); padding-right: 2px;
+            opacity: 0; transform: translateX(-6px);
+            transition: opacity 0.22s, transform 0.22s;
+        }
+        .news-item:hover .ni-arrow { opacity: 1; transform: translateX(0); }
+        /* ─── PAGINATION ─── */
+        .pagination {
+            display: flex; align-items: center; justify-content: center;
+            gap: 8px; margin-top: 36px;
+        }
+        .pg-btn {
+            min-width: 38px; height: 38px; border-radius: 8px; padding: 0 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            border: 1.5px solid rgba(10,173,168,0.20);
+            background: #fff; color: var(--text-mid);
+            transition: all 0.2s; white-space: nowrap;
+        }
+        .pg-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .pg-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        /* ─── FOOTER ─── */
+        /* ─── FOOTER ─── */
+        footer {
+            background: linear-gradient(160deg, #0D6E6B 0%, #0E7C78 55%, #0F8A85 100%);
+            color: rgba(255,255,255,0.90);
+            padding: 0; font-size: 13px;
+            min-height: 240px; display: flex; flex-direction: column; justify-content: center;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
+        }
+        .footer-inner {
+            max-width: 1320px; margin: 0 auto; padding: 20px 20px 16px; width: 100%;
+            display: flex; justify-content: space-between; align-items: flex-start;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+        .footer-left h2 { color: #fff; font-size: 20px; font-weight: normal; margin-bottom: 5px; letter-spacing: 1px; }
+        .footer-left h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; opacity: 0.7; }
+        .footer-contact p { margin-bottom: 8px; }
+        .footer-contact p:first-child { margin-bottom: 15px; letter-spacing: 2px; font-size: 12px; opacity: 0.5; }
+        .footer-right { text-align: center; }
+        .qr-box {
+            width: 120px; height: 120px; border: 1px dashed rgba(255,255,255,0.3); padding: 5px;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
+        }
+        .qr-mock {
+            width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(255,255,255,0.5) 30%, transparent 31%);
+            background-size: 10px 10px;
+        }
+        .qr-text { font-size: 12px; letter-spacing: 1px; }
+        .copyright {
+            max-width: 1320px; margin: 0 auto; padding: 10px 20px 0;
+            display: flex; justify-content: space-between; opacity: 0.6; font-size: 12px;
+        }
+
+        /* ─── FACULTY PAGE ─── */
+
+        /* Override content-zone: wider, transparent bg */
+        .content-zone.faculty-zone {
+            max-width: 1100px;
+            background: transparent;
+            border-radius: 0;
+            padding: 32px 40px 48px;
+            margin: 32px auto 60px;
+        }
+
+        /* filter tabs: 按单位 / 按字母 — 滑动色块动效 */
+        .filter-tabs {
+            position: relative;           /* glider 的定位参照 */
+            display: inline-flex;         /* 宽度由子项决定，不撑满 */
+            margin: 0 auto 36px;
+            display: flex;
+            justify-content: center;
+            width: fit-content;
+            margin-left: auto; margin-right: auto; margin-bottom: 36px;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(10,173,168,0.18);
+        }
+
+        /* 滑动绿色色块 —— 绝对定位，JS 控制 left/width */
+        .filter-glider {
+            position: absolute;
+            top: 0; bottom: 0;
+            background: var(--primary);
+            border-radius: 8px;
+            z-index: 0;
+            pointer-events: none;
+            /* 首次无动画（页面加载即就位），点击后 JS 加上 .animate */
+            transition: none;
+        }
+        .filter-glider.animate {
+            transition: left  0.40s cubic-bezier(0.4, 0, 0.2, 1),
+                        width 0.40s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .filter-tab {
+            position: relative; z-index: 1;  /* 文字浮在色块上方 */
+            padding: 11px 38px;
+            font-size: 15px; font-weight: 600;
+            cursor: pointer; text-decoration: none;
+            text-align: center;
+            background: transparent;
+            color: var(--text-mid);
+            white-space: nowrap;
+            border: none; outline: none;
+            /* 仅文字颜色过渡 */
+            transition: color 0.30s ease;
+        }
+        .filter-tab.active {
+            color: #fff;
+        }
+        .filter-tab:not(.active):hover {
+            color: var(--primary);
+        }
+
+        /* department heading — 与图1 zone-heading 完全一致的竖线样式 */
+        .dept-heading {
+            display: flex; align-items: center; gap: 14px;
+            font-size: 20px; font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 24px; letter-spacing: 0.04em;
+        }
+        .dept-heading-bar {
+            width: 4px; height: 24px; border-radius: 2px; flex-shrink: 0;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        /* faculty group row — white card，与图1 news-item 一致 */
+        .faculty-group {
+            display: grid;
+            grid-template-columns: 190px 1fr;
+            align-items: center;          /* 垂直居中对齐 */
+            padding: 20px 22px;
+            background: #fff;             /* 白色卡片背景 */
+            border-radius: var(--radius-sm);
+            box-shadow: 0 2px 10px rgba(10,173,168,0.07), 0 1px 3px rgba(0,0,0,0.04);
+            margin-bottom: 10px;
+            gap: 0;
+            position: relative; overflow: hidden;
+            transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+        }
+        .faculty-group:last-child { margin-bottom: 0; }
+        .faculty-group::before {
+            content: ''; position: absolute;
+            left: 0; top: 0; bottom: 0; width: 0;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
+            transition: width 0.22s var(--ease);
+            border-radius: 0 2px 2px 0;
+        }
+        .faculty-group:hover {
+            box-shadow: 0 5px 24px rgba(10,173,168,0.12), 0 2px 7px rgba(0,0,0,0.05);
+            transform: translateY(-1px);
+        }
+        .faculty-group:hover::before { width: 3px; }
+
+        /* ── rank badge：clip-path 五边形，上下完全对称 ── */
+        .rank-badge {
+            display: flex; align-items: center;
+        }
+        .rank-label {
+            display: inline-flex; align-items: center;
+            background: var(--primary);
+            color: #fff; font-size: 13px; font-weight: 700;
+            /* 左侧正常，右侧留出箭头缺口 */
+            padding: 9px 32px 9px 16px;
+            white-space: nowrap; line-height: 1;
+            letter-spacing: 0.02em;
+            /* 完全对称的五边形箭头：polygon(左上, 右上矩形, 箭头顶点, 右下矩形, 左下) */
+            clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+            border-radius: 4px 0 0 4px;
+        }
+
+        /* names grid */
+        .names-grid {
+            display: flex; flex-wrap: wrap;
+            align-items: center;
+            padding-left: 20px;
+            gap: 2px 0;
+        }
+        .faculty-name {
+            font-size: 15px; color: var(--text-dark);
+            padding: 5px 20px; cursor: pointer;
+            border-radius: 6px;
+            transition: color 0.18s, background 0.18s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .faculty-name:hover {
+            color: var(--primary);
+            background: rgba(10,173,168,0.08);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site-header">
+    <div class="header-brand-container">
+        <!-- Logo 文件名：ecnu-logo.png，与 HTML 文件放在同一目录下即可自动显示 -->
+        <img class="brand-logo"
+             src="ecnu-logo.png"
+             alt="华东师范大学生命科学学院 Logo">
+        <div class="brand-text">
+            <h1>华东师范大学生命科学学院</h1>
+            <p>School of Life Sciences · East China Normal University</p>
+        </div>
+    </div>
+</header>
+
+<!-- ══════════ MAIN NAV ══════════ -->
+<nav class="header-nav">
+    <ul class="nav-list">
+        <li class="nav-item-wrap"><a class="nav-link" href="#">首页</a></li>
+        <li class="nav-item-wrap">
+            <a class="nav-link" href="#">学院概况</a>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="#">学院简介</a>
+                <a class="dropdown-item" href="#">现任领导</a>
+                <a class="dropdown-item" href="#">机构设置</a>
+                <a class="dropdown-item" href="#">院史沿革</a>
+            </div>
+        </li>
+        <li class="nav-item-wrap">
+            <a class="nav-link active" href="#">师资队伍</a>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="#">全体教师</a>
+                <a class="dropdown-item" href="#">杰出人才</a>
+            </div>
+        </li>
+        <li class="nav-item-wrap">
+            <a class="nav-link" href="#">人才培养</a>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="#">本科生培养</a>
+                <a class="dropdown-item" href="#">研究生培养</a>
+            </div>
+        </li>
+        <li class="nav-item-wrap">
+            <a class="nav-link" href="#">学术研究</a>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="#">科研成果</a>
+                <a class="dropdown-item" href="#">科研平台</a>
+            </div>
+        </li>
+        <li class="nav-item-wrap">
+            <a class="nav-link" href="#">党群工作</a>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="#">党委工作</a>
+                <a class="dropdown-item" href="#">工会工作</a>
+                <a class="dropdown-item" href="#">共青团工作</a>
+                <a class="dropdown-item" href="#">统战工作</a>
+            </div>
+        </li>
+        <li class="nav-item-wrap">
+            <a class="nav-link" href="#">安全工作</a>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="#">实验室安全</a>
+                <a class="dropdown-item" href="#">消防安全</a>
+                <a class="dropdown-item" href="#">安全规章</a>
+            </div>
+        </li>
+        <li class="nav-item-wrap">
+            <a class="nav-link" href="#">平台基地</a>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="#">科研平台</a>
+                <a class="dropdown-item" href="#">教学基地</a>
+                <a class="dropdown-item" href="#">实验中心</a>
+            </div>
+        </li>
+        <li class="nav-item-wrap">
+            <a class="nav-link" href="#">校友之家</a>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="#">校友动态</a>
+                <a class="dropdown-item" href="#">校友风采</a>
+                <a class="dropdown-item" href="#">校友捐赠</a>
+            </div>
+        </li>
+        <li class="nav-item-wrap">
+            <a class="nav-link" href="#">信息服务</a>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="#">常用下载</a>
+                <a class="dropdown-item" href="#">规章制度</a>
+                <a class="dropdown-item" href="#">联系我们</a>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+<!-- ══════════ PAGE BANNER (photo) ══════════ -->
+<div class="page-banner">
+    <!-- photo + overlay -->
+    <div class="page-banner-photo"></div>
+    <div class="page-banner-overlay"></div>
+    <!-- decorative rings -->
+    <!-- text content -->
+    <div class="page-banner-inner">
+        <div class="banner-eyebrow">—— &nbsp;师资队伍 · FACULTY</div>
+        <div class="page-banner-title">全体教师</div>
+        <div class="page-banner-sub">All Faculty Members · School of Life Sciences</div>
+    </div>
+    <!-- static breadcrumb always visible at banner bottom -->
+    <div class="banner-static-bc">
+        <div class="banner-static-bc-inner">
+            <a href="#">首页</a>
+            <span class="sep">›</span>
+            <a href="#">师资队伍</a>
+            <span class="sep">›</span>
+            <span class="cur">全体教师</span>
+        </div>
+    </div>
+</div>
+
+<!-- fixed breadcrumb: hidden by default, shown on scroll -->
+<div class="banner-breadcrumb" id="fixedBC">
+    <div class="banner-bc-inner">
+        <a href="#">首页</a>
+        <span class="sep">›</span>
+        <a href="#">师资队伍</a>
+        <span class="sep">›</span>
+        <span class="cur">全体教师</span>
+    </div>
+</div>
+
+<!-- ══════════ SUB-NAV TABS (sticky) ══════════ -->
+<div class="sub-nav-outer">
+    <div class="sub-nav-inner">
+        <div class="sub-nav-group" style="border-right:none;">
+            <a class="sub-nav-tab active" href="#">全体教师</a>
+            <a class="sub-nav-tab" href="#">杰出人才</a>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ CONTENT ══════════ -->
+<div class="content-zone faculty-zone">
+
+    <!-- filter tabs -->
+    <div class="filter-tabs" id="filterTabs">
+        <div class="filter-glider" id="filterGlider"></div>
+        <a href="#" class="filter-tab active" data-tab="unit">按单位（岗位）查找</a>
+        <a href="#" class="filter-tab" data-tab="alpha">按字母查找</a>
+    </div>
+
+    <!-- department title — 竖线 + 标题，与图1 zone-heading 一致 -->
+    <div class="dept-heading">
+        <div class="dept-heading-bar"></div>
+        生物化学与分子生物学系
+    </div>
+
+    <!-- ① 教授（研究员） -->
+    <div class="faculty-group">
+        <div class="rank-badge">
+            <div class="rank-label">教授（研究员）</div>
+        </div>
+        <div class="names-grid">
+            <a href="#" class="faculty-name">刘文</a>
+            <a href="#" class="faculty-name">曹博</a>
+            <a href="#" class="faculty-name">冯雁</a>
+            <a href="#" class="faculty-name">梁如冰</a>
+            <a href="#" class="faculty-name">林双君</a>
+            <a href="#" class="faculty-name">刘昱</a>
+            <a href="#" class="faculty-name">吴更</a>
+            <a href="#" class="faculty-name">杨广宇</a>
+            <a href="#" class="faculty-name">由德林</a>
+        </div>
+    </div>
+
+    <!-- ② 副教授（副研究员） -->
+    <div class="faculty-group">
+        <div class="rank-badge">
+            <div class="rank-label">副教授（副研究员）</div>
+        </div>
+        <div class="names-grid">
+            <a href="#" class="faculty-name">崔莉</a>
+            <a href="#" class="faculty-name">黄婷婷</a>
+            <a href="#" class="faculty-name">孔令新</a>
+            <a href="#" class="faculty-name">刘倩</a>
+            <a href="#" class="faculty-name">张勇</a>
+        </div>
+    </div>
+
+    <!-- ③ 讲师（助理研究员） -->
+    <div class="faculty-group">
+        <div class="rank-badge">
+            <div class="rank-label">讲师（助理研究员）</div>
+        </div>
+        <div class="names-grid">
+            <a href="#" class="faculty-name">秦伟彤</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-left">
+            <h2>华东师范大学生命科学学院</h2>
+            <h3>SCHOOL OF LIFE SCIENCES · EAST CHINA NORMAL UNIVERSITY</h3>
+            <div class="footer-contact">
+                <p>CONTACT US</p>
+                <p>上海市闵行区东川路500号</p>
+                <p>Tel: +86 21 5434 3467</p>
+                <p>Email: lifesciences@ecnu.edu.cn</p>
+            </div>
+        </div>
+        <div class="footer-right">
+            <div class="qr-box"><div class="qr-mock"></div></div>
+            <div class="qr-text">OFFICIAL WECHAT</div>
+        </div>
+    </div>
+    <div class="copyright">
+        <span>© 2026 华东师范大学生命科学学院 · All Rights Reserved</span>
+        <span>沪ICP备XXXXXXX号</span>
+    </div>
+</footer>
+
+<script>
+const fixedBC = document.getElementById('fixedBC');
+const banner  = document.querySelector('.page-banner');
+const mainNav = document.querySelector('.header-nav');
+const subNav  = document.querySelector('.sub-nav-outer');
+
+function getNavH() { return mainNav ? mainNav.offsetHeight : 56; }
+function getBCH()  { return fixedBC ? fixedBC.offsetHeight  : 38; }
+
+// Place breadcrumb right under main-nav (above sub-nav)
+function positionBC() {
+    fixedBC.style.top = getNavH() + 'px';
+}
+
+// Shift sub-nav sticky top down when breadcrumb is visible
+function updateSubNavTop(bcVisible) {
+    subNav.style.top = bcVisible
+        ? (getNavH() + getBCH()) + 'px'
+        : getNavH() + 'px';
+}
+
+positionBC();
+updateSubNavTop(false);
+window.addEventListener('resize', () => { positionBC(); updateSubNavTop(fixedBC.classList.contains('is-fixed')); });
+
+function handleScroll() {
+    const visible = banner.getBoundingClientRect().bottom <= getNavH();
+    if (visible) {
+        fixedBC.classList.add('is-fixed');
+    } else {
+        fixedBC.classList.remove('is-fixed');
+    }
+    updateSubNavTop(visible);
+}
+window.addEventListener('scroll', handleScroll, { passive: true });
+
+// Tab switching
+document.querySelectorAll('.sub-nav-tab').forEach(tab => {
+    tab.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.sub-nav-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+// ── Sliding glider for filter tabs ──────────────────────────────
+(function () {
+    const tabs   = document.querySelectorAll('.filter-tab');
+    const glider = document.getElementById('filterGlider');
+
+    // 将 glider 定位到目标 tab，可选是否开启动画
+    function moveGlider(targetTab, animated) {
+        if (animated) {
+            glider.classList.add('animate');
+        } else {
+            glider.classList.remove('animate');
+        }
+        // offsetLeft / offsetWidth 相对父容器（filter-tabs）
+        glider.style.left  = targetTab.offsetLeft  + 'px';
+        glider.style.width = targetTab.offsetWidth + 'px';
+    }
+
+    // 初始定位（无动画，直接就位）
+    const activeTab = document.querySelector('.filter-tab.active');
+    if (activeTab) moveGlider(activeTab, false);
+
+    // 窗口 resize 时重算位置（不加动画）
+    window.addEventListener('resize', () => {
+        const cur = document.querySelector('.filter-tab.active');
+        if (cur) moveGlider(cur, false);
+    });
+
+    // 点击切换
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (this.classList.contains('active')) return;
+            tabs.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            moveGlider(this, true);   // 带动画滑过去
+        });
+    });
+})();
+</script>
+</body>
+</html>
